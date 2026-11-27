@@ -1,3 +1,5 @@
+#Generate next 10 token.
+import quiet
 from llm_sdk import Small_LLM_Model
 
 def argmax(values):
@@ -18,7 +20,6 @@ model = Small_LLM_Model()
 prompt =  "The capital of France is"
 print("Prompt : ", prompt)
 
-
 # 2 - Convert the text into token IDs
 # encode() returns a tensor with shape [1, n] (1 row, n tokens).
 encoded = model.encode(prompt)
@@ -27,7 +28,7 @@ first_row = encoded[0]
 input_ids = first_row.tolist()
 
 # 3 - Generate tokens one at a time
-num_new_tokens = 10
+num_new_tokens = 15
 generated_ids = []
 
 for i in range(num_new_tokens):

@@ -1,9 +1,15 @@
+'''
+Constrained decoding is a technique that forces a large language model (LLM) to generate output strictly conforming to a predefined structure,
+grammar, or schema (such as JSON, a regular expression, or a context-free grammar)
+'''
+
+import quiet
 from llm_sdk import Small_LLM_Model
 
 # 1 - Load the model
 model = Small_LLM_Model()
 
-prompt =  "The capital of Turkey is"
+prompt =  "The capital of France is"
 print("Prompt : ", prompt)
 
 
@@ -33,7 +39,7 @@ print("Number of logits (vocab size):", vocab_size)
 pairs = []
 for token_id in range(vocab_size):
     score = logits[token_id]
-    pairs.append((token_id, score))
+    pairs.append((token_id, score)) # 151k line
 
 
 # 6 - Sort the pairs by score, from highest to lowest
@@ -42,7 +48,6 @@ def get_score(pair):
     return score
 
 pairs.sort(key=get_score, reverse=True)
-
 
 # 7 - Print the 5 tokens with the highest score
 top_k = 5
